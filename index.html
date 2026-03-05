@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocol: BIRTHDAY_V2.0 | Fariol Blondeau N.</title>
+    
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fariol-birthday.vercel.app/"> <!-- Placeholder URL -->
+    <meta property="og:title" content="⚠ SYSTEM ALERT: HAPPY BIRTHDAY FARIOL">
+    <meta property="og:description" content="Initializing Party Protocol v2.0... [██████████] 100% Loaded. Click to access the secure celebration mainframe.">
+    <meta property="og:image" content="fariol.jpeg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://fariol-birthday.vercel.app/"> <!-- Placeholder URL -->
+    <meta property="twitter:title" content="⚠ SYSTEM ALERT: HAPPY BIRTHDAY FARIOL">
+    <meta property="twitter:description" content="Initializing Party Protocol v2.0... [██████████] 100% Loaded. Click to access the secure celebration mainframe.">
+    <meta property="twitter:image" content="fariol.jpeg">
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Police 'technique' pour l'effet dev -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  
+    <audio id="birthday-song" loop>
+        <source src="joyeux_anniversaire.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Canvas pour les particules en arrière-plan -->
+    <canvas id="canvas"></canvas>
+
+    <!-- Overlay "Matrix/Terminal" initial -->
+    <div id="terminal-overlay">
+        <div class="terminal-content">
+            <div id="terminal-text"></div>
+            <span class="cursor">_</span>
+        </div>
+    </div>
+
+    <!-- Conteneur principal (caché au début) -->
+    <main id="main-content" class="hidden">
+        <div class="card-container">
+            <div class="card" id="birthday-card">
+                <div class="card-content">
+                    <div class="card-front">
+                        <div class="profile-frame">
+                            <!-- Image de Fariol -->
+                            <img src="fariol.jpeg" alt="Fariol Blondeau N." class="profile-img">
+                            <div class="scanner-line"></div>
+                        </div>
+                        <h1 class="glitch-text" data-text="FARIOL BLONDEAU N.">FARIOL BLONDEAU N.</h1>
+                        <p class="role-badge">&lt; DEVELOPER_ELITE /&gt;</p>
+
+                        <!-- Cyber Cake -->
+                        <div class="cyber-cake">
+                            <div class="cake-body">
+                                <div class="layer layer-bottom"></div>
+                                <div class="layer layer-middle"></div>
+                                <div class="layer layer-top"></div>
+                                <div class="candle">
+                                    <div class="flame"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stats">
+                            <div class="stat-box">
+                                <span class="label">LEVEL</span>
+                                <span class="value">UP++</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="label">SKILL</span>
+                                <span class="value">MAX</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="label">STATUS</span>
+                                <span class="value">LEGEND</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="message-container">
+            <h2 class="neon-title">JOYEUX ANNIVERSAIRE</h2>
+            <p class="tech-message">
+                System.out.println("L'homme qui murmure à l'oreille des serveurs.");<br>
+                Que cette nouvelle année compile sans erreurs et déploie du bonheur en production.
+            </p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

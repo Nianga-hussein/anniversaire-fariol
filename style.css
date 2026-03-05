@@ -1,0 +1,434 @@
+:root {
+    --primary: #00ff9d; /* Vert Cyberpunk */
+    --secondary: #bd00ff; /* Violet Neon */
+    --bg: #050505;
+    --card-bg: rgba(20, 20, 30, 0.6);
+    --glass: rgba(255, 255, 255, 0.05);
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-display: 'Orbitron', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: white;
+    font-family: var(--font-mono);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+/* --- CANVAS BACKGROUND --- */
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* --- TERMINAL INTRO --- */
+#terminal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.terminal-content {
+    font-size: 1.2rem;
+    color: var(--primary);
+    text-shadow: 0 0 5px var(--primary);
+    max-width: 600px;
+    width: 100%;
+}
+
+.cursor {
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* --- MAIN CONTENT --- */
+#main-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#main-content.visible {
+    opacity: 1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- 3D CARD --- */
+.card-container {
+    perspective: 1000px;
+}
+
+.card {
+    width: 320px;
+    height: 480px;
+    background: var(--card-bg);
+    border: 1px solid var(--glass);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0, 255, 157, 0.1);
+    transform-style: preserve-3d;
+    transform: rotateX(0deg) rotateY(0deg);
+    transition: transform 0.1s ease-out; /* Smooth follow */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet de brillance au survol (géré par JS aussi, mais base CSS ici) */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(125deg, transparent 30%, rgba(255,255,255,0.1) 40%, transparent 50%);
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.card-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid rgba(0, 255, 157, 0.3);
+    border-radius: 15px;
+}
+
+/* --- IMAGE PROFILE --- */
+.profile-frame {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px var(--primary);
+    margin-bottom: 1rem;
+}
+
+/* Glitch Effect on Hover/Active */
+.card:hover .profile-img {
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top; /* Center horizontally, top vertically for portrait */
+    position: relative;
+    z-index: 1;
+}
+
+/* Pseudo-elements for Glitch layers */
+.profile-frame::before,
+.profile-frame::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: url('fariol.jpeg') no-repeat center top / cover; /* Match object-position */
+    opacity: 0.5;
+    mix-blend-mode: hard-light;
+    display: none; /* Only show on glitch */
+}
+
+.card:hover .profile-frame::before,
+.card:hover .profile-frame::after {
+    display: block;
+}
+
+.card:hover .profile-frame::before {
+    animation: glitch-anim-1 2s infinite linear alternate-reverse;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    transform: translate(-5px, 0);
+    filter: hue-rotate(90deg);
+}
+
+.card:hover .profile-frame::after {
+    animation: glitch-anim-2 2s infinite linear alternate-reverse;
+    clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+    transform: translate(5px, 0);
+    filter: hue-rotate(-90deg);
+}
+
+@keyframes glitch-anim-1 {
+    0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px,0); }
+    20% { clip-path: inset(60% 0 10% 0); transform: translate(2px,0); }
+    40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px,0); }
+    60% { clip-path: inset(80% 0 5% 0); transform: translate(2px,0); }
+    80% { clip-path: inset(10% 0 70% 0); transform: translate(-2px,0); }
+    100% { clip-path: inset(30% 0 20% 0); transform: translate(2px,0); }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip-path: inset(10% 0 60% 0); transform: translate(2px,0); }
+    20% { clip-path: inset(30% 0 20% 0); transform: translate(-2px,0); }
+    40% { clip-path: inset(70% 0 10% 0); transform: translate(2px,0); }
+    60% { clip-path: inset(20% 0 50% 0); transform: translate(-2px,0); }
+    80% { clip-path: inset(50% 0 30% 0); transform: translate(2px,0); }
+    100% { clip-path: inset(0% 0 80% 0); transform: translate(-2px,0); }
+}
+
+.scanner-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+    animation: scan 2s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes scan {
+    0% { top: -10%; }
+    100% { top: 110%; }
+}
+
+/* --- TEXT & STATS --- */
+h1.glitch-text {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+
+.role-badge {
+    color: var(--secondary);
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 5px var(--secondary);
+}
+
+/* --- CYBER CAKE --- */
+.cyber-cake {
+    position: relative;
+    width: 100px;
+    height: 80px;
+    margin: 0 auto 1.5rem auto; /* Center in card */
+    perspective: 600px;
+    transform-style: preserve-3d;
+}
+
+.cake-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform: rotateX(-10deg);
+}
+
+.layer {
+    position: absolute;
+    width: 80%;
+    left: 10%;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(0, 255, 157, 0.1);
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 10px var(--primary), inset 0 0 10px var(--primary);
+}
+
+.layer-bottom { bottom: 0; width: 100%; left: 0; z-index: 1; }
+.layer-middle { bottom: 15px; width: 90%; left: 5%; z-index: 2; }
+.layer-top { bottom: 30px; width: 80%; left: 10%; background: radial-gradient(circle, var(--primary) 20%, black 80%); z-index: 3; }
+
+.candle {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 25px;
+    background: var(--secondary);
+    border-radius: 2px;
+    box-shadow: 0 0 5px var(--secondary);
+    z-index: 4;
+}
+
+.flame {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 15px;
+    background: #ff9d00;
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 10px #ff9d00, 0 0 20px #ff0000;
+    animation: flicker 0.1s infinite alternate;
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1); opacity: 1; }
+    100% { transform: translateX(-50%) scale(0.9) skewX(2deg); opacity: 0.8; }
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    border-top: 1px solid var(--glass);
+    padding-top: 1rem;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.label {
+    font-size: 0.7rem;
+    color: #888;
+}
+
+.value {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* --- BOTTOM MESSAGE --- */
+.message-container {
+    text-align: center;
+    z-index: 10;
+}
+
+.neon-title {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: white;
+    text-shadow: 
+        0 0 5px white,
+        0 0 10px white,
+        0 0 20px var(--secondary),
+        0 0 40px var(--secondary);
+    animation: pulsate 2s infinite alternate;
+}
+
+.tech-message {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #ccc;
+    background: rgba(0,0,0,0.5);
+    padding: 1rem;
+    border-left: 3px solid var(--primary);
+    font-family: var(--font-mono);
+}
+
+@keyframes pulsate {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px var(--secondary); }
+    to { text-shadow: 0 0 20px #fff, 0 0 40px var(--secondary); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        justify-content: flex-start; /* Allow scrolling from top */
+        padding: 2rem 1rem;
+        height: auto; /* Allow body to grow */
+        min-height: 100vh;
+        overflow-y: auto; /* Ensure vertical scroll */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #main-content {
+        width: 100%;
+        margin-top: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .card { 
+        width: 100%; 
+        max-width: 340px; /* Slightly wider for modern phones */
+        height: auto; 
+        min-height: 480px; /* Ensure space for cake */
+        margin: 0 auto;
+    }
+
+    .card-content {
+        padding: 1.5rem;
+    }
+    
+    .neon-title { 
+        font-size: 1.8rem; 
+        margin-top: 2rem;
+        line-height: 1.2;
+    }
+
+    .tech-message {
+        font-size: 0.8rem;
+        margin: 1rem auto;
+        max-width: 100%;
+        word-wrap: break-word;
+    }
+
+    /* Terminal text smaller on mobile */
+    .terminal-content {
+        font-size: 0.9rem;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 350px) {
+    .card {
+        min-height: 400px;
+    }
+    .profile-frame {
+        width: 120px;
+        height: 120px;
+    }
+    h1.glitch-text {
+        font-size: 1.4rem;
+    }
+}
